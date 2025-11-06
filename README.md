@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Modern Todo App with Next.js
 
-## Getting Started
+A full-stack todo application built with cutting-edge web technologies, featuring real-time updates, secure authentication, and a beautiful, responsive UI.
 
-First, run the development server:
+Link: https://deepak-next-todo-app.vercel.app/
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ✨ Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 🔐 Authentication & Security
+- JWT-based authentication with secure HTTP-only cookies
+- Protected routes and API endpoints
+- Session management with Redis for scalability
+- Password hashing with bcrypt
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 📱 Modern UI/UX
+- **Responsive Design**: Works flawlessly on all devices
+- **Dark/Light Mode**: Built-in theme support
+- **Smooth Animations**: For a polished user experience
+- **Real-time Updates**: Instant feedback for all actions
+- **Accessible**: Follows WAI-ARIA standards
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 🛠 Tech Stack
+- **Frontend**: 
+  - Next.js 14 with App Router
+  - React 19 with Server Components
+  - TypeScript for type safety
+  - Tailwind CSS for styling
+  - Framer Motion for animations
 
-## Learn More
+- **Backend**:
+  - Next.js API Routes
+  - Redis for session management
+  - MongoDB for data persistence
+  - Server Actions for data mutations
 
-To learn more about Next.js, take a look at the following resources:
+- **Deployment**:
+  - Vercel (recommended)
+  - Docker support included
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### ⚡ Performance Optimizations
+- **Code Splitting**: Automatic with Next.js
+- **Image Optimization**: Built-in Next.js Image component
+- **Lazy Loading**: For components and routes
+- **Server-side Rendering (SSR)**: For better SEO and performance
+- **Edge Functions**: For global low-latency
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+--------
+## 🚀 Getting Started
 
-## Deploy on Vercel
+### Prerequisites
+- Node.js 18+
+- MongoDB Atlas account
+- Redis (Upstash recommended)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Installation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Clone the repository
+   ```bash
+   git clone [https://github.com/your-username/next-todo.git](https://github.com/your-username/next-todo.git)
+   cd next-todo
