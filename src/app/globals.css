@@ -23,4 +23,49 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+.moving-gradient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #0a081f, #251f4a, #1c1a30, #12121f);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease-in infinite;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0 70%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0 70%;
+    }
+}
+
+.alert-transition {
+    transition: slideIn 0.3s ease-in-out;
+}
+
+.alert-enter {
+    animation: slideIn 0.3s ease-in-out forwards;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

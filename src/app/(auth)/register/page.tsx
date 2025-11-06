@@ -1,0 +1,87 @@
+'use client';
+
+import Link from "next/link";
+import {CircularProgress, Alert} from "@mui/joy";
+import {useAuthForm} from "@/hooks/useAuthForm";
+
+export default function RegisterPage() {
+    const {
+        email,
+        setEmail,
+        password,
+        setPassword,
+        loading,
+        setLoading,
+        notification,
+        showNotification,
+        resetForm,
+        router
+    } = useAuthForm();
+
+    const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        resetForm();
+        setLoading(true)
+
+        const res = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: {'Content-Type': "application/json"},
+            body: JSON.stringify({email, password})
+        });
+
+        setLoading(false)
+
+        const data = await res.json();
+        if (res.status === 201) {
+            showNotification(data.message, 'success');
+            router.push('/login');
+        }
+        else {
+            const errorMessage = data.error || data.message || 'An error occurred';
+            showNotification(errorMessage, 'failure');
+        }
+    }
+
+    return (
+        <>
+            <form className='flex flex-col items-center justify-center border border-white/20
+                       rounded-lg p-8 min-w-[25vw] relative z-10 top-[-25%]
+                       md:top-0 backdrop-blur-md bg-white/10
+                       shadow-2xl shadow-black/20
+                       transition-all duration-300 hover:bg-white/15' onSubmit={handleRegister}>
+                <h1 className='text-2xl font-bold mb-4'>Register</h1>
+                <input type="email" placeholder='Email' className='border border-white/30 rounded w-full p-3
+                     mb-4 b-white/10 backdrop-blur-sm text-white placeholder-gray-300 focus:outline-none
+                     focus:border-white/50 focus:bg-white/25 transition-all duration-200'
+                       value={email} onChange={e => setEmail(e.target.value)}/>
+                <input type="password" placeholder='Password' className='border border-white/30 rounded w-full p-3
+                     mb-4 b-white/10 backdrop-blur-sm text-white placeholder-gray-300 focus:outline-none
+                     focus:border-white/50 focus:bg-white/25 transition-all duration-200'
+                       value={password} onChange={e => setPassword(e.target.value)}/>
+                <button type='submit' className='bg-blue-800 cursor-pointer hover:bg-blue-700 text-white py-2
+                        px-4 rounded w-full h-12' disabled={loading}>
+                    {loading ?  <CircularProgress variant="plain" color="neutral" size="sm" /> : "Register"}
+                </button>
+                <p className='mt-4'>Already have an account?
+                    <Link href='/login' className='text-blue-700 font-bold hover:underline hover:text-blue-500 ml-1'>
+                        Login
+                    </Link>
+                </p>
+            </form>
+            <div className='absolute bottom-5 left-1/2 -translate-x-1/2'>
+                {notification.message && (
+                    <Alert
+                        color={notification.type === 'success' ? 'success' : 'danger'}
+                        size="md"
+                        variant="solid"
+                        className="alert-transition alert-enter"
+                    >
+                        {notification.message}
+                    </Alert>
+                )}
+            </div>
+        </>
+
+    )
+}
