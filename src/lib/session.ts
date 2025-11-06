@@ -1,19 +1,12 @@
 import {cookies} from "next/headers";
+import redis from "@/lib/redis";
 
 export type SessionType = {
     userId: string;
     createdAt: Date;
 }
 
-declare global {
-    var sessions: Map<string, SessionType>;
-}
-
-if (!global.sessions) {
-    global.sessions = new Map();  // this should be stored in a database in production (preferably Redis)
-}
-
-const sessions = global.sessions;
+const SESSION_TTL = 60 * 60; // 1 hour in seconds
 
 const generateRandomHexString = (size: number): string => {
     return Array.from({length: size}, () =>
@@ -24,16 +17,26 @@ const generateRandomHexString = (size: number): string => {
 export async function createSession(userId: string): Promise<string> {
     try {
         const sessionID = generateRandomHexString(16);
-        sessions.set(sessionID, { userId, createdAt: new Date() });
+
+        // Store session in Redis with automatic expiration
+        const sessionData: SessionType = {
+            userId,
+            createdAt: new Date()
+        };
+
+        await redis.setex(
+            `session:${sessionID}`,
+            SESSION_TTL,
+            JSON.stringify(sessionData)
+        );
 
         const cookieStore = await cookies();
         cookieStore.set("session_id", sessionID, {
             httpOnly: true,
-            sameSite: "strict",
-            // maxAge: 60 * 60 * 24 * 7,   // 7 days TTL
-            maxAge: 60 * 60,  // 1 hour TTL
+            sameSite: "lax",
+            maxAge: SESSION_TTL,
             path: "/",
-            secure: process.env.NODE_ENV === "production", // Use secure only in production
+            secure: process.env.NODE_ENV === "production",
         });
 
         return sessionID;
@@ -52,8 +55,19 @@ export async function getSession(): Promise<SessionType | null> {
             return null;
         }
 
-        const session = sessions.get(sessionID);
-        return session || null;
+        // Get session from Redis
+        const sessionData = await redis.get(`session:${sessionID}`);
+
+        if (!sessionData) {
+            return null;
+        }
+
+        const session: SessionType = JSON.parse(sessionData);
+
+        // Convert createdAt string back to Date object
+        session.createdAt = new Date(session.createdAt);
+
+        return session;
     } catch (error) {
         console.error("Error getting session:", error);
         return null;
@@ -66,7 +80,8 @@ export async function destroySession(): Promise<void> {
         const sessionID = cookieStore.get("session_id")?.value;
 
         if (sessionID) {
-            sessions.delete(sessionID);
+            // Delete session from Redis
+            await redis.del(`session:${sessionID}`);
         }
 
         cookieStore.delete("session_id");

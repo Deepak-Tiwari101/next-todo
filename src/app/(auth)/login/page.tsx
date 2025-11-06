@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {Alert, CircularProgress} from "@mui/joy";
 import {useAuthForm} from "@/hooks/useAuthForm";
+import {useEffect} from "react";
 
 
 export default function LoginPage() {
@@ -18,6 +19,16 @@ export default function LoginPage() {
         resetForm,
         router
     } = useAuthForm();
+
+    useEffect(() => {
+        const searchParams = new URLSearchParams(window.location.search);
+        if (searchParams.get('registered') === 'true') {
+            showNotification('Registration successful! Please log in.', 'success');
+            // Clean up the URL
+            const newUrl = window.location.pathname;
+            window.history.replaceState({}, '', newUrl);
+        }
+    }, []);
 
     const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();

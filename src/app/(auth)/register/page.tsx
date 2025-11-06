@@ -21,7 +21,6 @@ export default function RegisterPage() {
     const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        resetForm();
         setLoading(true)
 
         const res = await fetch('/api/auth/register', {
@@ -30,12 +29,12 @@ export default function RegisterPage() {
             body: JSON.stringify({email, password})
         });
 
-        setLoading(false)
+        resetForm();
+        setLoading(false);
 
         const data = await res.json();
         if (res.status === 201) {
-            showNotification(data.message, 'success');
-            router.push('/login');
+            router.push('/login?registered=true');
         }
         else {
             const errorMessage = data.error || data.message || 'An error occurred';
